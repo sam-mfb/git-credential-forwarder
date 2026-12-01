@@ -16,6 +16,12 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    ignore:
+      # TypeScript major updates cannot install: typescript-eslint 8
+      # requires typescript <6.1.0 and ts-jest 29 requires <7. Remove
+      # this once both support the next TypeScript major.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
 
   # Actions referenced in .github/workflows/*
   - package-ecosystem: "github-actions"
